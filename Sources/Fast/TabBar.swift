@@ -3671,6 +3671,8 @@ struct TabEnd: View {
 
     /// The cross held down: it gives as every button does (see `Press`).
     @State private var crossPressed = false
+    /// The question before the cross takes a tab out of the kept.
+    @State private var asking = false
     /// The pointer on the cross's reach.
     @State private var onCross = false
     /// The pointer on the face itself.
@@ -3734,7 +3736,7 @@ struct TabEnd: View {
             // that opened under it takes no press until a double click's
             // time has gone.
             guard Date.now.timeIntervalSince(putDownAt) > NSEvent.doubleClickInterval else { return }
-            unkeep()
+            asking = true
         } else {
             close()
         }
@@ -3753,6 +3755,17 @@ struct TabEnd: View {
 
     var body: some View {
         slot
+        // On the slot, which stays when the pointer leaves and the cross goes.
+        .popover(isPresented: $asking, arrowEdge: .bottom) {
+            VStack(spacing: 8) {
+                Text("Remove this link?")
+                HStack(spacing: 8) {
+                    Button("No") { asking = false }.buttonStyle(.yab(.secondary, .small))
+                    Button("Yes") { asking = false; unkeep?() }.buttonStyle(.yab(.danger, .small))
+                }
+            }
+            .padding(12)
+        }
         .animation(hovering ? Motion.arrive : Motion.quick, value: hovering)
         // The face going, once you've seen what it left, fades; the cross
         // and the rest come back as they are.
