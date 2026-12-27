@@ -297,6 +297,12 @@ struct AppearancePage: View {
             MenuRow("Address bar", options: [("Hidden", AddressShow.hidden), ("Site", .site), ("Full URL", .full)],
                     selection: addressShow)
                 .settingsAnchor("address-bar")
+            SettingsRow("Ask before removing saved tabs") {
+                Toggle(SettingsWords.text("Ask before removing saved tabs"), isOn: $prefs.askBeforeUnkeep)
+                    .labelsHidden()
+                    .toggleStyle(.switch)
+                    .controlSize(.small)
+            }
             SettingsRow("Show address bar in Peek") {
                 Toggle(SettingsWords.text("Show address bar in Peek"), isOn: $prefs.peekAddress)
                     .labelsHidden()

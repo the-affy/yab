@@ -514,6 +514,16 @@ final class Preferences: ObservableObject, Relaying {
     /// A peek's own address along the top of its page (PeekBand), the
     /// band's site as the address bar writes it. Off unless asked for, as
     /// the address bar is: Arc's peek has none. Every window at once.
+    var askBeforeUnkeep: Bool {
+        willSet { relay.send(\.askBeforeUnkeep, newValue) }
+        didSet {
+            guard askBeforeUnkeep != oldValue else { return }
+            store.set(askBeforeUnkeep, forKey: "kept.ask")
+            for browser in BrowserWindows.shared.browsers where browser.prefs !== self && browser.prefs.askBeforeUnkeep != askBeforeUnkeep {
+                browser.prefs.askBeforeUnkeep = askBeforeUnkeep
+            }
+        }
+    }
     var peekAddress: Bool {
         willSet { relay.send(\.peekAddress, newValue) }
         didSet {
@@ -1168,6 +1178,7 @@ final class Preferences: ObservableObject, Relaying {
         sideFlank = store.string(forKey: "sidebar.flank").flatMap(Flank.init) ?? .left
         addressBar = store.bool(forKey: "addressbar")
         peekAddress = store.bool(forKey: "peek.address")
+        askBeforeUnkeep = store.object(forKey: "kept.ask") as? Bool ?? true
         fullURL = store.bool(forKey: "addressbar.full-url")
         pageZoom = PageAppearance.defaultZoom(in: store)
         pageFonts = PageFonts.read(in: store)

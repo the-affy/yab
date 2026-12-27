@@ -18,7 +18,7 @@ struct NativeSetting {
     var saved: NativeValue? {
         if id == "field-size" { return .string(FieldStyle.read(from: Store.settings).rawValue) }
         let keys = ["theme": "look", "sidebar": "sidebar", "tab-icons": "tabs.glyph", "density": Density.key, "address-bar": "addressbar",
-                    "full-url": "addressbar.full-url", "peek-address": "peek.address", "bookmarks-bar": "bookmarks.bar", "window": "backdrop",
+                    "full-url": "addressbar.full-url", "peek-address": "peek.address", "ask-before-remove": "kept.ask", "bookmarks-bar": "bookmarks.bar", "window": "backdrop",
                     "page-zoom": "pages.zoom", "warn-quit": "quit.warn", "sleep": "tabs.sleep",
                     "pins-every-space": SharedPins.key, "pin-recent-hover": PinList.recentHoverKey, "peek": "peek", "site-learn": "scopes.learn", "site-recent": "scopes.recent", "ask-where": "downloads.ask", "upload-finder": "uploads.finder",
                     "small-links": LinkWindow.key, "mail-motion": "mail.motion", "player": "player.shown", "agents-ask-opens": "agents.askOpens", "agents-cleanup": AgentTabsAfter.key,
@@ -237,6 +237,7 @@ struct NativeSetting {
         choice("field-size", "Field (command bar style)", \.fieldStyle, values: FieldStyle.allCases.map(\.rawValue)),
         boolean("address-bar", "Address bar", \.addressBar),
         boolean("full-url", "Show full URL", \.fullURL),
+        boolean("ask-before-remove", "Ask before removing saved tabs", \.askBeforeUnkeep),
         boolean("peek-address", "Show address bar in Peek", \.peekAddress),
         choice("bookmarks-bar", "Bookmarks bar", \.bookmarkBar, values: BookmarkBarMode.allCases.map(\.rawValue)),
         choice("bookmarks-style", "Bookmarks show", \.bookmarkStyle, values: BookmarkStyle.allCases.map(\.rawValue)),

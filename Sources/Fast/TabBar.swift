@@ -3736,7 +3736,7 @@ struct TabEnd: View {
             // that opened under it takes no press until a double click's
             // time has gone.
             guard Date.now.timeIntervalSince(putDownAt) > NSEvent.doubleClickInterval else { return }
-            asking = true
+            if browser.prefs.askBeforeUnkeep { asking = true } else { unkeep() }
         } else {
             close()
         }
